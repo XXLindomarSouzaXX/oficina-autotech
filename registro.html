@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oficina AutoTech - Cadastro de Usuário</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="logo">📝</div>
+    <h1>Criar conta</h1>
+    <p>Cadastre um novo usuário para acessar o sistema.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <form method="post" action="{{ url_for('registrar_usuario') }}">
+        <div class="input-group">
+            <input type="text" name="usuario" placeholder="Nome de usuário" required>
+        </div>
+        <div class="input-group">
+            <input type="password" name="senha" placeholder="Senha" required>
+        </div>
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <p style="margin-top: 15px;">
+        <a href="{{ url_for('login_page') }}">Voltar para o login</a>
+    </p>
+</div>
+</body>
+</html>

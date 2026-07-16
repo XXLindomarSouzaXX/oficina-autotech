@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oficina AutoTech - Login</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="logo">🔧</div>
+
+    <h1>Oficina AutoTech</h1>
+    <p>Sistema de Gerenciamento</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <form method="post" action="{{ url_for('login') }}">
+        <div class="input-group">
+            <input type="text" name="usuario" placeholder="Usuário" required>
+        </div>
+
+        <div class="input-group">
+            <input type="password" name="senha" placeholder="Senha" required>
+        </div>
+
+        <button type="submit">Entrar</button>
+    </form>
+
+    <p style="margin-top: 15px;">
+        Não tem conta?
+        <a href="{{ url_for('pagina_registro') }}">Criar conta</a>
+    </p>
+
+    <div class="footer">
+        Controle de Clientes e Serviços
+    </div>
+</div>
+</body>
+</html>

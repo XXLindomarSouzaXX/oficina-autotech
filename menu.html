@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu - Oficina AutoTech</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="logo">🛠️</div>
+    <h1>OFICINA AUTOTECH</h1>
+    <p>Bem-vindo, {{ usuario }}.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <a class="btn" href="{{ url_for('cadastro') }}">Cadastrar Cliente</a>
+    <a class="btn" href="{{ url_for('pesquisa') }}">Pesquisar Serviço</a>
+    <a class="btn" href="{{ url_for('sobre') }}">Sobre o Grupo</a>
+    <a class="btn sair" href="{{ url_for('logout') }}">Sair</a>
+</div>
+</body>
+</html>

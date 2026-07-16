@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de Cliente</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Cadastro de Cliente</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <form method="post" action="{{ url_for('cadastro') }}">
+        <div class="form-group">
+            <label for="cliente">Nome do Cliente</label>
+            <input type="text" id="cliente" name="cliente" placeholder="João Silva" required>
+        </div>
+
+        <div class="form-group">
+            <label for="veiculo">Veículo</label>
+            <input type="text" id="veiculo" name="veiculo" placeholder="Gol 2018" required>
+        </div>
+
+        <div class="form-group">
+            <label for="placa">Placa</label>
+            <input type="text" id="placa" name="placa" placeholder="QWE-1234" required>
+        </div>
+
+        <div class="form-group">
+            <label for="servico">Serviço Solicitado</label>
+            <textarea id="servico" name="servico" placeholder="Troca de óleo, revisão, alinhamento..." required></textarea>
+        </div>
+
+        <button type="submit">Salvar Cadastro</button>
+    </form>
+
+    <p class="link-back"><a href="{{ url_for('menu') }}">Voltar ao Menu</a></p>
+</div>
+</body>
+</html>
